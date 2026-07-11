@@ -1,7 +1,14 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import NowPlaying from './NowPlaying'
 
-const ExternalLink = ({ href, children }) => (
+const ExternalLink = ({
+  href,
+  children
+}: {
+  href: string
+  children: ReactNode
+}) => (
   <a
     className="text-gray-500 transition hover:text-gray-600"
     target="_blank"

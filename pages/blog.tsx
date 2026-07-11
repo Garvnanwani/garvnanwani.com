@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import BlogPost from '@/components/BlogPost'
 import Container from '@/components/Container'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import { useState } from 'react'
+import type { FrontMatter } from '@/lib/types'
 
-export default function Blog({ posts }) {
+export default function Blog({ posts }: { posts: FrontMatter[] }) {
   const [searchValue, setSearchValue] = useState('')
   const filteredBlogPosts = posts
     .sort(
@@ -46,6 +47,7 @@ export default function Blog({ posts }) {
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
+            <title>Search</title>
             <path
               strokeLinecap="round"
               strokeLinejoin="round"

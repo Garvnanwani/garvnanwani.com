@@ -1,9 +1,11 @@
+import type { Project } from '@/lib/types'
 import ProjectCard from './ProjectCard'
 
-const projects = [
+const projects: Project[] = [
   {
     title: 'VoiceClub',
-    description: 'A voice chat app wherein you can create your own room and discuss over topics.',
+    description:
+      'A voice chat app wherein you can create your own room and discuss over topics.',
     image: '/project-voiceClub.png',
     tech: ['react', 'express', 'webrtc', 'socket.io'],
     githublink: 'https://github.com/Garvnanwani/VoiceClub-Frontend',
@@ -11,7 +13,8 @@ const projects = [
   },
   {
     title: 'Blooms Bay',
-    description: 'Ecommerce app for flowers with an admin panel made with mern stack',
+    description:
+      'Ecommerce app for flowers with an admin panel made with mern stack',
     image: '/project-bloomsbay.png',
     tech: ['mongodb', 'express', 'react', 'node'],
     githublink: 'https://github.com/Garvnanwani/flower-management-frontend',
@@ -19,7 +22,8 @@ const projects = [
   },
   {
     title: 'Chase Crypto',
-    description: 'A crypto currency tracker app made with react and coinbase api',
+    description:
+      'A crypto currency tracker app made with react and coinbase api',
     image: '/project-chaseCrypto.png',
     tech: ['react', 'coinbase api'],
     githublink: 'https://github.com/Garvnanwani/ChaseCrypto',
@@ -38,20 +42,20 @@ const projects = [
 const ProjectsList = () => {
   return (
     <div className="">
-      { projects.map((project, i) => {
+      {projects.map((project, i) => {
         return (
           <ProjectCard
-            index={ i }
-            key={ i }
-            title={ project.title }
-            description={ project.description }
-            image={ project.image }
-            tech={ project.tech }
-            githublink={ project.githublink }
-            livelink={ project.livelink }
+            index={i}
+            key={project.title}
+            title={project.title}
+            description={project.description}
+            image={project.image}
+            tech={project.tech}
+            githublink={project.githublink}
+            livelink={project.livelink}
           />
         )
-      }) }
+      })}
     </div>
   )
 }

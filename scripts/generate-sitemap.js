@@ -1,46 +1,34 @@
-const fs = require('fs')
-
+const fs = require('node:fs')
 const globby = require('globby')
-const prettier = require('prettier')
 
 ;(async () => {
-  const prettierConfig = await prettier.resolveConfig('./.prettierrc.js')
   const pages = await globby([
-    'pages/*.js',
+    'pages/*.tsx',
     'data/**/*.mdx',
     '!data/*.mdx',
-    '!pages/_*.js',
+    '!pages/_*.tsx',
     '!pages/api',
-    '!pages/404.js'
+    '!pages/404.tsx'
   ])
 
-  const sitemap = `
-        <?xml version="1.0" encoding="UTF-8"?>
-        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            ${pages
-              .map((page) => {
-                const path = page
-                  .replace('pages', '')
-                  .replace('data', '')
-                  .replace('.js', '')
-                  .replace('.mdx', '')
-                const route = path === '/index' ? '' : path
+  const urls = pages
+    .map((page) => {
+      const path = page
+        .replace('pages', '')
+        .replace('data', '')
+        .replace('.tsx', '')
+        .replace('.mdx', '')
+      const route = path === '/index' ? '' : path
 
-                return `
-                        <url>
-                            <loc>${`https://garvnanwani.com${route}`}</loc>
-                        </url>
-                    `
-              })
-              .join('')}
-        </urlset>
-    `
+      return `  <url>\n    <loc>https://garvnanwani.com${route}</loc>\n  </url>`
+    })
+    .join('\n')
 
-  const formatted = prettier.format(sitemap, {
-    ...prettierConfig,
-    parser: 'html'
-  })
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`
 
-  // eslint-disable-next-line no-sync
-  fs.writeFileSync('public/sitemap.xml', formatted)
+  fs.writeFileSync('public/sitemap.xml', sitemap)
 })()

@@ -1,6 +1,6 @@
+import Atropos from 'atropos/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import Atropos from 'atropos/react'
 import {
   FaDev,
   FaGithub,
@@ -84,9 +84,9 @@ const Header = () => {
           <Image
             src="/mypic.jpg"
             alt="garv nanwani"
-            width={ 400 }
-            height={ 400 }
-            style={ { objectFit: 'cover' } }
+            width={400}
+            height={400}
+            style={{ objectFit: 'cover' }}
             className="z-10 mx-auto"
           />
         </Atropos>

@@ -1,16 +1,16 @@
-import Container from '@/components/Container'
-import ViewCounter from '@/components/ViewCounter'
 import { format, parseISO } from 'date-fns'
 import Image from 'next/image'
+import type { ReactNode } from 'react'
+import Container from '@/components/Container'
+import ViewCounter from '@/components/ViewCounter'
+import type { FrontMatter } from '@/lib/types'
 
-const editUrl = (slug) =>
-  `https://github.com/garvnanwani/garvnanwani.cpm/edit/main/data/blog/${slug}.mdx`
-const discussUrl = (slug) =>
-  `https://mobile.twitter.com/search?q=${encodeURIComponent(
-    `https://garvnanwani/blog/${slug}`
-  )}`
+type BlogLayoutProps = {
+  children: ReactNode
+  frontMatter: FrontMatter
+}
 
-export default function BlogLayout({ children, frontMatter }) {
+export default function BlogLayout({ children, frontMatter }: BlogLayoutProps) {
   return (
     <Container
       title={`${frontMatter.title} – Garv nanwani`}
@@ -42,7 +42,7 @@ export default function BlogLayout({ children, frontMatter }) {
           <p className="mt-2 text-sm text-gray-500 min-w-32 md:mt-0">
             {frontMatter.readingTime.text}
             {` • `}
-            <ViewCounter slug={frontMatter.slug} />
+            <ViewCounter slug={frontMatter.slug ?? ''} />
           </p>
         </div>
         <div className="w-full mt-3 prose dark:prose-dark max-w-none">
