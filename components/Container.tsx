@@ -26,7 +26,7 @@ const Container = ({ children, ...customMeta }: ContainerProps) => {
   const router = useRouter()
   const meta = {
     title: 'Garv Nanwani',
-    description: `Second Year Computer Science Student.`,
+    description: `Tech Lead at Betatest Solutions.`,
     image: 'https://garvnanwani.com/og.jpg',
     type: 'website',
     ...customMeta

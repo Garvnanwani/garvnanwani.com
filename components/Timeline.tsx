@@ -7,8 +7,12 @@ const Timeline = () => {
       </div>
       <div className="w-10/12 max-w-2xl mx-auto">
         <article className="timeline-item">
-          <h4>Sept - 2020</h4>
-          <p>Currently working on a full stack MERN project.</p>
+          <h4>2021 - Present</h4>
+          <p>
+            Joined Betatest Solutions and now lead engineering as a Tech Lead,
+            building products end to end and orchestrating fleets of AI agents
+            to ship faster.
+          </p>
           <span className="number"> 6 </span>
         </article>
         <article className="timeline-item">

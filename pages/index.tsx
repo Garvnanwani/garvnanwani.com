@@ -6,7 +6,7 @@ import Timeline from '@/components/Timeline'
 export default function Home() {
   return (
     <Container
-      title="Garv nanwani - Developer and Student"
+      title="Garv nanwani - Tech Lead"
       description="Personal Portfolio of Garv nanwani"
     >
       <div className="w-full mx-auto md:max-w-5xl ">

@@ -18,7 +18,7 @@ const Header = () => {
           Garv Nanwani
         </h1>
         <h4 className="text-2xl mb-14 lg:mb-20 md:mt-6 md:mb-10 text-secondary">
-          Full Stack Web Developer And Designer
+          Tech Lead at Betatest Solutions
         </h4>
         <Link
           href="/contact"

@@ -24,18 +24,19 @@ export default function About() {
           </Atropos>
           <div className="max-w-xl mt-10 text-xl lg:mt-0">
             <div className="mb-7">
-              Hey, My name is Garv Nanwani and I am currently a Final Year
-              Computer Science Undergraduate Student at JMI,
+              Hey, My name is Garv Nanwani and I am a Tech Lead at Betatest
+              Solutions, based in
               <span> New Delhi.</span>
             </div>
             <div className="mb-7">
-              My field of Interests are programming and psychology. I have been
-              coding for around 4 years now. I love to design websites and build
-              full stack applications using MERN stack preferably.{' '}
+              My fields of interest are programming and psychology. I have been
+              coding for over 8 years now. I love designing and building full
+              stack applications end to end, and lately I spend most of my time
+              leading engineering and orchestrating AI agents to ship faster.{' '}
             </div>
             <div className="mb-7">
-              I am also a guest writer at daily.dev where I write technical
-              articles related to development and programming in general.
+              I also write technical articles related to development and
+              programming in general.
             </div>
           </div>
         </div>
