@@ -1,5 +1,5 @@
 import Container from '@/components/Container'
-import emailjs from 'emailjs-com'
+import emailjs from '@emailjs/browser'
 import { useRef, useState } from 'react'
 import {
   FaDev,
@@ -25,11 +25,11 @@ export default function Contact() {
       message: messageRef.current.value
     }
     try {
-      const res = await emailjs.send(
+      await emailjs.send(
         process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE,
         process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE,
         params,
-        process.env.NEXT_PUBLIC_EMAIL_JS_USER
+        { publicKey: process.env.NEXT_PUBLIC_EMAIL_JS_USER }
       )
 
       setLoading('Sent 🚀')

@@ -20,10 +20,11 @@ const Header = () => {
         <h4 className="text-2xl mb-14 lg:mb-20 md:mt-6 md:mb-10 text-secondary">
           Full Stack Web Developer And Designer
         </h4>
-        <Link href="/contact">
-          <a className="p-3 my-5 text-white bg-gray-600 rounded md:my-14 w-50 h-50 focus:outline-none dark:bg-gray-800 ">
-            Contact me
-          </a>
+        <Link
+          href="/contact"
+          className="p-3 my-5 text-white bg-gray-600 rounded md:my-14 w-50 h-50 focus:outline-none dark:bg-gray-800 "
+        >
+          Contact me
         </Link>
         <ul className="grid justify-center grid-cols-5 mt-16 w-80">
           <li>
@@ -85,7 +86,7 @@ const Header = () => {
             alt="garv nanwani"
             width={ 400 }
             height={ 400 }
-            objectFit="cover"
+            style={ { objectFit: 'cover' } }
             className="z-10 mx-auto"
           />
         </Atropos>

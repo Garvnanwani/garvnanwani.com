@@ -1,19 +1,4 @@
-const rewrites = async () => [
-  {
-    destination: 'https://cdn.splitbee.io/sb.js',
-    source: '/sb.js'
-  },
-  {
-    destination: 'https://hive.splitbee.io/:slug',
-    source: '/sb-api/:slug'
-  }
-]
-
+/** @type {import('next').NextConfig} */
 module.exports = {
-  rewrites,
-  webpack5: true,
-  experimental: {
-    turboMode: true,
-    eslint: true
-  }
+  reactStrictMode: true
 }

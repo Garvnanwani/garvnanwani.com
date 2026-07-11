@@ -11,6 +11,8 @@ const Container = ({ children, ...customMeta }) => {
 
   const { resolvedTheme, setTheme } = useTheme()
 
+  // Mount guard for next-themes: avoids server/client theme hydration mismatch.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), [])
 
   const router = useRouter()
@@ -52,16 +54,14 @@ const Container = ({ children, ...customMeta }) => {
       </Head>
       <nav className="flex items-center justify-between w-full p-4 mx-auto text-gray-900 md:max-w-6xl sticky-nav  bg-opacity-60 dark:text-gray-100">
         <div>
-          <Link href="/">
-            <a className="relative mr-2 top-2">
-              <Image
-                src="/mypic.jpg"
-                alt="garv nanwani"
-                width={ 40 }
-                height={ 40 }
-                className="rounded-full"
-              />
-            </a>
+          <Link href="/" className="relative mr-2 top-2">
+            <Image
+              src="/mypic.jpg"
+              alt="garv nanwani"
+              width={ 40 }
+              height={ 40 }
+              className="rounded-full"
+            />
           </Link>
           <button
             aria-label="Toggle Dark Mode"
@@ -99,19 +99,26 @@ const Container = ({ children, ...customMeta }) => {
           </button>
         </div>
         <div>
-          <Link href="/">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Home</a>
+          <Link href="/" className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
+            Home
           </Link>
-          <Link href="/about">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">About</a>
+          <Link
+            href="/about"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            About
           </Link>
-          <Link href="/blog">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Blog</a>
+          <Link
+            href="/blog"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Blog
           </Link>
-          <Link href="/projects">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
-              Projects
-            </a>
+          <Link
+            href="/projects"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Projects
           </Link>
         </div>
       </nav>

@@ -19,16 +19,23 @@ export default function Footer() {
       <NowPlaying />
       <div className="grid w-full max-w-6xl grid-cols-3 gap-4 pb-16 mx-auto text-center">
         <div className="flex flex-col space-y-4">
-          <Link href="/">
-            <a className="text-gray-500 transition hover:text-gray-600">Home</a>
+          <Link
+            href="/"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Home
           </Link>
-          <Link href="/about">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              About
-            </a>
+          <Link
+            href="/about"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            About
           </Link>
-          <Link href="/blog">
-            <a className="text-gray-500 transition hover:text-gray-600">Blog</a>
+          <Link
+            href="/blog"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Blog
           </Link>
         </div>
         <div className="flex flex-col space-y-4">
@@ -43,13 +50,17 @@ export default function Footer() {
           </ExternalLink>
         </div>
         <div className="flex flex-col space-y-4">
-          <Link href="/uses">
-            <a className="text-gray-500 transition hover:text-gray-600">Uses</a>
+          <Link
+            href="/uses"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Uses
           </Link>
-          <Link href="/contact">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              Contact
-            </a>
+          <Link
+            href="/contact"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Contact
           </Link>
         </div>
       </div>
