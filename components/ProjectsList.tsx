@@ -3,6 +3,15 @@ import ProjectCard from './ProjectCard'
 
 const projects: Project[] = [
   {
+    title: 'chalk',
+    description:
+      'Sketch-style boards, lessons, videos and interactive labs on how software systems work.',
+    image: '/project-chalk.jpg',
+    tech: ['astro', 'cloudflare workers', 'excalidraw', 'ffmpeg'],
+    githublink: 'https://github.com/Garvnanwani',
+    livelink: 'https://chalk.garvnanwani.com/'
+  },
+  {
     title: 'VoiceClub',
     description:
       'A voice chat app wherein you can create your own room and discuss over topics.',
