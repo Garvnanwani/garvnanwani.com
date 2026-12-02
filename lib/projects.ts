@@ -1,7 +1,6 @@
 import type { Project } from '@/lib/types'
-import ProjectCard from './ProjectCard'
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     title: 'chalk',
     description:
@@ -47,26 +46,3 @@ const projects: Project[] = [
     livelink: 'https://play-your-taste.vercel.app/'
   }
 ]
-
-const ProjectsList = () => {
-  return (
-    <div className="">
-      {projects.map((project, i) => {
-        return (
-          <ProjectCard
-            index={i}
-            key={project.title}
-            title={project.title}
-            description={project.description}
-            image={project.image}
-            tech={project.tech}
-            githublink={project.githublink}
-            livelink={project.livelink}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
-export default ProjectsList

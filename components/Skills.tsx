@@ -1,110 +1,63 @@
+const groups = [
+  {
+    title: 'Languages',
+    items: [
+      { name: 'Python', icon: '/python.svg' },
+      { name: 'Javascript', icon: '/javascript.svg' },
+      { name: 'Typescript', icon: '/typescript.svg' }
+    ]
+  },
+  {
+    title: 'Technologies',
+    items: [
+      { name: 'React', icon: '/reactjs.svg' },
+      { name: 'Django', icon: '/django.svg' },
+      { name: 'Node js', icon: '/node-js.svg' }
+    ]
+  },
+  {
+    title: 'Tools',
+    items: [
+      { name: 'Vs code', icon: '/vscode.svg' },
+      { name: 'Git', icon: '/git.svg' },
+      { name: 'Figma', icon: '/figma.svg' }
+    ]
+  }
+]
+
 const Skills = () => {
   return (
-    <section className="mb-20">
-      <div className="mx-auto text-center">
-        <h2 className="mb-2 text-3xl font-bold">Skills</h2>
-        <div className="w-24 h-1 mx-auto mb-8 bg-secondary"></div>
-      </div>
-      <div className="section-center skills-center">
-        <article className="dark:border-white">
-          <h3 className="mt-5 text-xl font-bold text-center">Languages</h3>
-          <div className="skill-box-1">
-            <div>
-              <img
-                className="skill-icon"
-                src="/python.svg"
-                loading="lazy"
-                alt="python"
-              />
-              <p className="skill-name">Python</p>
-            </div>
-            <div>
-              <img
-                className="skill-icon"
-                src="/javascript.svg"
-                loading="lazy"
-                alt="javascript"
-              />
-              <p className="skill-name">Javascript</p>
-            </div>
-            <div>
-              <img
-                className="skill-icon"
-                src="/typescript.svg"
-                loading="lazy"
-                alt="typescript"
-                style={{ width: '86px', height: '86px' }}
-              />
-              <p className="skill-name">Typescript</p>
-            </div>
+    <section
+      aria-labelledby="skills"
+      className="grid gap-8 border-t border-line py-14 md:grid-cols-[14rem_1fr] md:py-20"
+    >
+      <h2
+        id="skills"
+        className="font-display text-3xl font-bold tracking-tight"
+      >
+        Skills
+      </h2>
+      <div className="grid gap-10 sm:grid-cols-3">
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h3 className="mb-4 text-[0.95rem] text-muted">{group.title}</h3>
+            <ul className="space-y-3">
+              {group.items.map((item) => (
+                <li key={item.name} className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      loading="lazy"
+                      className="h-6 w-6 object-contain"
+                    />
+                  </span>
+                  <span className="font-medium">{item.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </article>
-        <article className="dark:border-white">
-          <h3 className="mt-5 text-xl font-bold text-center">Technologies</h3>
-          <div className="skill-box-2">
-            <div>
-              <img
-                className="skill-icon"
-                src="/reactjs.svg"
-                loading="lazy"
-                alt="react"
-              />
-              <p className="skill-name">React</p>
-            </div>
-
-            <div>
-              <img
-                className="skill-icon"
-                src="/django.svg"
-                loading="lazy"
-                alt="django"
-              />
-              <p className="skill-name">Django</p>
-            </div>
-
-            <div>
-              <img
-                className="skill-icon"
-                src="/node-js.svg"
-                loading="lazy"
-                alt="nodejs"
-              />
-              <p className="skill-name">Node js</p>
-            </div>
-          </div>
-        </article>
-        <article className="dark:border-white">
-          <h3 className="mt-5 text-xl font-bold text-center">Tools</h3>
-          <div className="skill-box-3">
-            <div>
-              <img
-                className="skill-icon"
-                src="/vscode.svg"
-                loading="lazy"
-                alt="vscode"
-              />
-              <p className="skill-name">Vs code</p>
-            </div>
-            <div>
-              <img
-                className="skill-icon"
-                src="/git.svg"
-                loading="lazy"
-                alt="git"
-              />
-              <p className="skill-name">Git</p>
-            </div>
-            <div>
-              <img
-                className="skill-icon"
-                src="/figma.svg"
-                loading="lazy"
-                alt="figma"
-              />
-              <p className="skill-name">Figma</p>
-            </div>
-          </div>
-        </article>
+        ))}
       </div>
     </section>
   )

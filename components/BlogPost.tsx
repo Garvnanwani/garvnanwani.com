@@ -6,25 +6,40 @@ type BlogPostProps = {
   title: string
   summary: string
   slug: string
+  publishedAt?: string
 }
 
-const BlogPost = ({ title, summary, slug }: BlogPostProps) => {
+export const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: '2-digit',
+    timeZone: 'UTC'
+  })
+
+const BlogPost = ({ title, summary, slug, publishedAt }: BlogPostProps) => {
   const { data } = useSWR<{ total: number }>(`/api/views/${slug}`, fetcher)
   const views = data?.total
 
   return (
-    <Link href={`/blog/${slug}`} className="w-full">
-      <div className="w-full mb-8">
-        <div className="flex flex-col justify-between md:flex-row">
-          <h4 className="w-full mb-2 text-lg font-medium text-gray-900 md:text-xl dark:text-gray-100">
-            {title}
-          </h4>
-          <p className="w-32 mb-4 text-left text-gray-500 md:text-right md:mb-0">
-            {`${views ? views.toLocaleString() : '–––'} views`}{' '}
-          </p>
-        </div>
-        <p className="text-gray-600 dark:text-gray-400">{summary}</p>
+    <Link
+      href={`/blog/${slug}`}
+      className="group grid gap-2 border-t border-line py-7 md:grid-cols-[10rem_1fr_auto] md:gap-8"
+    >
+      <p className="text-[0.95rem] text-muted">
+        {publishedAt ? formatDate(publishedAt) : null}
+      </p>
+      <div>
+        <h3 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">
+          {title}
+        </h3>
+        <p className="mt-2 font-serif text-lg leading-relaxed text-muted">
+          {summary}
+        </p>
       </div>
+      <p className="text-[0.95rem] text-muted md:text-right">
+        {`${views ? views.toLocaleString() : '–––'} views`}
+      </p>
     </Link>
   )
 }

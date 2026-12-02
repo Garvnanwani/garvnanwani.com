@@ -1,24 +1,31 @@
 import emailjs from '@emailjs/browser'
 import { type FormEvent, useRef, useState } from 'react'
-import {
-  FaDev,
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaTwitter
-} from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 import Container from '@/components/Container'
+import PageHeader from '@/components/PageHeader'
+import { socials } from '@/lib/site'
+
+const field =
+  'w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none'
+const fieldLabel = 'mb-2 block text-[0.95rem] font-medium'
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+const buttonText: Record<Status, string> = {
+  idle: 'Send Message 📨',
+  sending: 'Sending',
+  sent: 'Sent 🚀',
+  error: 'Send Message 📨'
+}
 
 export default function Contact() {
-  const [loading, setLoading] = useState('Send Message 📨')
+  const [status, setStatus] = useState<Status>('idle')
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
 
   const contact = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setLoading('Sending')
+    setStatus('sending')
     const params = {
       from_name: nameRef.current?.value ?? '',
       from_email: emailRef.current?.value ?? '',
@@ -31,15 +38,15 @@ export default function Contact() {
         params,
         { publicKey: process.env.NEXT_PUBLIC_EMAIL_JS_USER ?? '' }
       )
-
-      setLoading('Sent 🚀')
+      setStatus('sent')
+      // Only clear the form once the message actually went out.
+      if (nameRef.current) nameRef.current.value = ''
+      if (emailRef.current) emailRef.current.value = ''
+      if (messageRef.current) messageRef.current.value = ''
     } catch (err) {
       console.log(err)
+      setStatus('error')
     }
-
-    if (nameRef.current) nameRef.current.value = ''
-    if (emailRef.current) emailRef.current.value = ''
-    if (messageRef.current) messageRef.current.value = ''
   }
 
   return (
@@ -47,118 +54,97 @@ export default function Contact() {
       title="Contact - Garv nanwani"
       description="Contact Garv nanwani over various social media platforms or message directly."
     >
-      <div className="w-full mx-auto mt-5 md:mt-15 md:mb-20 md:max-w-5xl">
-        <div className="w-24 h-1 mb-5 bg-secondary"></div>
-        <h1 className="mb-10 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
-          Contact Me
-        </h1>
-        <div className="flex flex-col justify-between">
-          <div className="mb-10">
-            <p className="text-lg font-semibold">
-              You can reach out to me anytime on my social media handles -&gt;
-            </p>
-            <ul className="grid justify-center max-w-lg grid-cols-6 mt-8 grid-row-1">
-              <li>
+      <PageHeader title="Contact Me" />
+      <div className="grid gap-14 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="font-serif text-xl leading-relaxed text-muted">
+            You can reach out to me anytime on my social media handles
+          </p>
+          <ul className="mt-6 divide-y divide-line border-y border-line">
+            {[
+              ...socials,
+              {
+                label: 'Email',
+                href: 'mailto:garvnawani88@gmail.com',
+                icon: HiOutlineMail
+              }
+            ].map(({ label, href, icon: Icon }) => (
+              <li key={label}>
                 <a
-                  href="https://twitter.com/garvnanwani"
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-2xl transition-all duration-500 ease-in-out cursor-pointer hover:text-secondary dark:text-white dark:hover:text-secondary"
+                  className="group flex items-center gap-4 py-3.5 transition-colors hover:text-accent"
                 >
-                  <FaTwitter />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/garvnanwani/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-2xl transition-all duration-500 ease-in-out cursor-pointer hover:text-secondary dark:text-white dark:hover:text-secondary"
-                >
-                  <FaLinkedin />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Garvnanwani"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-2xl transition-all duration-500 ease-in-out cursor-pointer hover:text-secondary dark:text-white dark:hover:text-secondary"
-                >
-                  <FaGithub />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://dev.to/garvnanwani"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-2xl transition-all duration-500 ease-in-out cursor-pointer hover:text-secondary dark:text-white dark:hover:text-secondary"
-                >
-                  <FaDev />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/garv_nanwani/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-2xl transition-all duration-500 ease-in-out cursor-pointer hover:text-secondary dark:text-white dark:hover:text-secondary"
-                >
-                  <FaInstagram />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:garvnawani88@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative text-3xl transition-all duration-500 ease-in-out cursor-pointer bottom-1 hover:text-secondary dark:text-white dark:hover:text-secondary"
-                >
-                  <HiOutlineMail />
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="text-lg">
-            <p className="mb-6 font-semibold">
-              Or send me a message directly -&gt;
-            </p>
-            <form onSubmit={contact}>
-              <div className="flex flex-col justify-between md:gap-20 md:justify-start md:flex-row">
-                <div className="flex flex-col justify-evenly ">
-                  <input
-                    placeholder="Your Name"
-                    type="text"
-                    required
-                    className="max-w-sm p-2 text-gray-800 bg-white border-2 border-black rounded mb-7 focus:outline-none"
-                    ref={nameRef}
+                  <Icon
+                    aria-hidden
+                    className="h-5 w-5 text-muted group-hover:text-accent"
                   />
-                  <input
-                    placeholder="Email"
-                    type="email"
-                    required
-                    className="max-w-sm p-2 text-gray-800 bg-white border-2 border-black rounded mb-7 focus:outline-none"
-                    ref={emailRef}
-                  />
-                </div>
-                <textarea
-                  placeholder="Message"
-                  cols={400}
-                  rows={3}
+                  <span className="font-medium">{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-7">
+          <p className="font-serif text-xl leading-relaxed text-muted">
+            Or send me a message directly
+          </p>
+          <form onSubmit={contact} className="mt-6 space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className={fieldLabel}>
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  autoComplete="name"
                   required
-                  className="max-w-sm p-2 text-gray-800 bg-white border-2 border-black rounded mb-7 focus:outline-none"
-                  ref={messageRef}
+                  className={field}
+                  ref={nameRef}
                 />
               </div>
+              <div>
+                <label htmlFor="email" className={fieldLabel}>
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className={field}
+                  ref={emailRef}
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="message" className={fieldLabel}>
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={6}
+                required
+                className={field}
+                ref={messageRef}
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="w-full max-w-md px-4 py-2 font-bold text-left text-white bg-gray-600 rounded mb-7 hover:bg-gray-800"
+                disabled={status === 'sending'}
+                className="rounded-full bg-ink px-7 py-3 font-medium text-bg transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
               >
-                {loading}
+                {buttonText[status]}
               </button>
-            </form>
-          </div>
+              <p role="status" className="text-[0.95rem] text-muted">
+                {status === 'error' &&
+                  "Message didn't send. Try again, or email me directly."}
+              </p>
+            </div>
+          </form>
         </div>
       </div>
     </Container>

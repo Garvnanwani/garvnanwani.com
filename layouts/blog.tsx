@@ -1,6 +1,7 @@
-import { format, parseISO } from 'date-fns'
 import Image from 'next/image'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { formatDate } from '@/components/BlogPost'
 import Container from '@/components/Container'
 import ViewCounter from '@/components/ViewCounter'
 import type { FrontMatter } from '@/lib/types'
@@ -19,35 +20,45 @@ export default function BlogLayout({ children, frontMatter }: BlogLayoutProps) {
       date={new Date(frontMatter.publishedAt).toISOString()}
       type="article"
     >
-      <article className="flex flex-col items-start justify-center w-full mx-auto mt-5 text-gray-800 md:mt-15 md:mb-20 md:max-w-5xl">
-        <div className="w-10 h-1 mb-5 bg-secondary"></div>
-        <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
-          {frontMatter.title}
-        </h1>
-        <div className="flex flex-col items-start justify-between w-full mt-2 md:flex-row md:items-center">
-          <div className="flex items-center">
-            <Image
-              alt="Garv nanwani"
-              height={24}
-              width={24}
-              src="/mypic.jpg"
-              className="rounded-full"
-            />
-            <p className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-              {frontMatter.by}
-              {'Garv nanwani / '}
-              {format(parseISO(frontMatter.publishedAt), 'MMMM dd, yyyy')}
+      <article className="mx-auto w-full max-w-[44rem]">
+        <header className="pt-12 pb-8 md:pt-20">
+          <Link
+            href="/blog"
+            className="link text-[0.95rem] text-muted hover:text-ink"
+          >
+            Blog
+          </Link>
+          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+            {frontMatter.title}
+          </h1>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-line py-4 text-[0.95rem] text-muted">
+            <div className="flex items-center gap-3">
+              <Image
+                alt=""
+                height={28}
+                width={28}
+                src="/mypic.jpg"
+                className="rounded-full"
+              />
+              <p>
+                <span className="text-ink">
+                  {frontMatter.by}
+                  Garv nanwani
+                </span>
+                {' / '}
+                <time dateTime={frontMatter.publishedAt}>
+                  {formatDate(frontMatter.publishedAt)}
+                </time>
+              </p>
+            </div>
+            <p>
+              {frontMatter.readingTime.text}
+              {' / '}
+              <ViewCounter slug={frontMatter.slug ?? ''} />
             </p>
           </div>
-          <p className="mt-2 text-sm text-gray-500 min-w-32 md:mt-0">
-            {frontMatter.readingTime.text}
-            {` • `}
-            <ViewCounter slug={frontMatter.slug ?? ''} />
-          </p>
-        </div>
-        <div className="w-full mt-3 prose dark:prose-dark max-w-none">
-          {children}
-        </div>
+        </header>
+        <div className="prose max-w-none">{children}</div>
       </article>
     </Container>
   )
